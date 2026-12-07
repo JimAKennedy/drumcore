@@ -63,6 +63,9 @@ install(FILES
     DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/drumcore
 )
 
+# Sanitizer support (tsan, asan)
+set(DRUMCORE_SANITIZER "" CACHE STRING "Enable sanitizer (tsan, asan)")
+
 # Tests
 option(DRUMCORE_BUILD_TESTS "Build drumcore tests" ON)
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/jk_warnings.cmake)
@@ -86,7 +89,9 @@ if(DRUMCORE_BUILD_TESTS AND CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
         tests/denormalguard_test.cpp
         tests/drumgrid_test.cpp
         tests/drummapping_test.cpp
+        tests/drumpatternbuffer_concurrent_test.cpp
         tests/genremapper_test.cpp
+        tests/lockfreequeue_concurrent_test.cpp
         tests/lockfreequeue_test.cpp
         tests/seed_test.cpp
         tests/timesignature_test.cpp
@@ -100,6 +105,14 @@ if(DRUMCORE_BUILD_TESTS AND CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
     )
 
     jk_target_warnings(drumcore_tests)
+
+    if(DRUMCORE_SANITIZER STREQUAL "tsan")
+        target_compile_options(drumcore_tests PRIVATE -fsanitize=thread)
+        target_link_options(drumcore_tests PRIVATE -fsanitize=thread)
+    elseif(DRUMCORE_SANITIZER STREQUAL "asan")
+        target_compile_options(drumcore_tests PRIVATE -fsanitize=address -fno-omit-frame-pointer)
+        target_link_options(drumcore_tests PRIVATE -fsanitize=address)
+    endif()
 
     include(GoogleTest)
     gtest_discover_tests(drumcore_tests)

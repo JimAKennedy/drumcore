@@ -38,14 +38,16 @@ ctest --test-dir build --output-on-failure
 - Constants use `k` prefix in `Constants` namespace, UPPER_CASE in `GMDrumMap`
 - Test files: `tests/<name>_test.cpp` — one per header
 
-## Mempalace Auto-Capture
+## Memory Auto-Capture
 
-After completing a task, evaluate whether any of the following should be persisted to mempalace:
+After completing a task, evaluate whether any of the following should be persisted:
 - **Decisions** — architectural choices, API design, header-only constraints
 - **Gotchas** — non-obvious pitfalls, template quirks, workarounds
 - **Conventions** — coding patterns, naming rules, structural norms that emerged
 - **Patterns** — reusable data structure or algorithm approaches
 
-**Wing routing:** This project maps to the `drumcore` wing. See `mempalace.yaml` for room details. Cross-cutting knowledge (build systems, testing patterns) goes to the `audio-plugins` wing.
+**Primary:** Use `capture_thought` to store insights in the project's GSD memory store (`.gsd/gsd.db`). These are automatically retrieved and injected into future sessions when relevant. Categories: `architecture`, `convention`, `gotcha`, `pattern`, `preference`, `environment`.
 
-Use `mempalace_save` MCP tool to store captures. Be selective — only persist durable insights, not task-specific implementation details.
+**Secondary:** If the `mempalace_save` MCP tool is available, also store cross-cutting knowledge there for cross-project sharing via tunnels. Wing routing: this project maps to the `drumcore` wing. Cross-cutting knowledge (build systems, testing patterns) goes to the `audio-plugins` wing.
+
+Be selective — only persist durable insights, not task-specific implementation details.

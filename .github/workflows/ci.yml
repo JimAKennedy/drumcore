@@ -24,3 +24,38 @@ jobs:
 
       - name: Test
         run: ctest --test-dir build --output-on-failure
+
+  tsan:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure (TSan)
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Debug -DDRUMCORE_SANITIZER=tsan
+
+      - name: Build
+        run: cmake --build build
+
+      - name: Test under ThreadSanitizer
+        run: ctest --test-dir build --output-on-failure
+
+  clang-tidy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install clang-tidy
+        run: sudo apt-get update && sudo apt-get install -y clang-tidy
+
+      - name: Configure (generate version.h)
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Debug
+
+      - name: Run clang-tidy on headers
+        run: >
+          clang-tidy
+          --config-file=.clang-tidy
+          --warnings-as-errors='*'
+          include/drumcore/*.h
+          -- -xc++ -std=c++17 -Iinclude -Ibuild/include
