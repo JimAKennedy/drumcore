@@ -6,6 +6,7 @@
 
 #pragma once
 
+#include <algorithm>
 #include <cstdint>
 
 namespace JKDigital {
@@ -61,9 +62,7 @@ inline int32_t toMidiVelocity(float normalizedVelocity) {
     }
 
     int32_t velocity = static_cast<int32_t>(normalizedVelocity * 127.0f);
-    if (velocity < 1) velocity = 1;
-    if (velocity > 127) velocity = 127;
-    return velocity;
+    return std::clamp(velocity, static_cast<int32_t>(1), static_cast<int32_t>(127));
 }
 
 }  // namespace GMDrumMap

@@ -1,0 +1,30 @@
+---
+Checks: >
+  -*,
+  bugprone-*,
+  concurrency-*,
+  modernize-*,
+  performance-*,
+  readability-*,
+  -modernize-use-trailing-return-type,
+  -modernize-use-nodiscard,
+  -modernize-avoid-c-arrays,
+  -modernize-concat-nested-namespaces,
+  -modernize-use-auto,
+  -readability-magic-numbers,
+  -readability-identifier-length,
+  -readability-function-cognitive-complexity,
+  -readability-implicit-bool-conversion,
+  -readability-uppercase-literal-suffix,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-branch-clone,
+  -performance-enum-size,
+  -modernize-macro-to-enum,
+  -modernize-loop-convert
+
+WarningsAsErrors: ''
+
+HeaderFilterRegex: 'include/drumcore/.*'
+
+CheckOptions:
+  readability-braces-around-statements.ShortStatementLines: 1

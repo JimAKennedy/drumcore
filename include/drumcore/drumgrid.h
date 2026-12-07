@@ -47,9 +47,11 @@ struct DrumStep {
 
     /** Mark this step as a ghost note. */
     void setGhost(bool enabled) {
-        if (enabled) flags |= FLAG_GHOST;
-        else
+        if (enabled) {
+            flags |= FLAG_GHOST;
+        } else {
             flags &= ~FLAG_GHOST;
+        }
     }
 
     /** Check if this step is a ghost note. */
@@ -57,9 +59,11 @@ struct DrumStep {
 
     /** Mark this step as an accented note. */
     void setAccent(bool enabled) {
-        if (enabled) flags |= FLAG_ACCENT;
-        else
+        if (enabled) {
+            flags |= FLAG_ACCENT;
+        } else {
             flags &= ~FLAG_ACCENT;
+        }
     }
 
     /** Check if this step is accented. */
@@ -67,9 +71,11 @@ struct DrumStep {
 
     /** Mark this step as a candidate for fill patterns. */
     void setFillCandidate(bool enabled) {
-        if (enabled) flags |= FLAG_FILL_CANDIDATE;
-        else
+        if (enabled) {
+            flags |= FLAG_FILL_CANDIDATE;
+        } else {
             flags &= ~FLAG_FILL_CANDIDATE;
+        }
     }
 
     /** Check if this step is a fill candidate. */
@@ -127,16 +133,16 @@ struct DrumBar {
     DrumStep steps[NUM_INSTRUMENTS][STEPS_PER_BAR];
 
     /** Genre classification of this bar. */
-    Genre genre;
+    Genre genre{Genre::Rock};
 
     /** Role of this bar in the pattern. */
-    Role role;
+    Role role{Role::MainGroove};
 
     /** Phrase position index (0 to patternLength-1), -1 if not set. */
-    int32_t barIndex;
+    int32_t barIndex{-1};
 
     /** Default constructor - initializes to empty pattern. */
-    DrumBar() : genre(Genre::Rock), role(Role::MainGroove), barIndex(-1) { clear(); }
+    DrumBar() { clear(); }
 
     /** Clear all steps in the bar (set to silent). */
     void clear() {
@@ -206,6 +212,9 @@ struct DrumBar {
  */
 class DrumPatternBuffer {
   public:
+    DrumPatternBuffer(const DrumPatternBuffer&) = delete;
+    DrumPatternBuffer& operator=(const DrumPatternBuffer&) = delete;
+
     /** Buffer capacity (number of DrumBar slots). */
     static constexpr size_t CAPACITY = 8;
 
@@ -262,9 +271,8 @@ class DrumPatternBuffer {
         const size_t currentTail = tail_.load(std::memory_order_acquire);
         if (currentHead >= currentTail) {
             return currentHead - currentTail;
-        } else {
-            return CAPACITY - currentTail + currentHead;
         }
+        return CAPACITY - currentTail + currentHead;
     }
 
     /** Reset the buffer to empty state. NOT thread-safe. */
@@ -280,9 +288,6 @@ class DrumPatternBuffer {
     DrumBar buffer_[CAPACITY];
     std::atomic<size_t> head_;
     std::atomic<size_t> tail_;
-
-    DrumPatternBuffer(const DrumPatternBuffer&) = delete;
-    DrumPatternBuffer& operator=(const DrumPatternBuffer&) = delete;
 };
 
 }  // namespace JKDigital

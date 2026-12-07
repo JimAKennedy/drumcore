@@ -24,6 +24,9 @@ template <typename T, size_t Capacity = 16> class LockFreeQueue {
     static_assert(Capacity > 0, "Capacity must be greater than 0");
 
   public:
+    LockFreeQueue(const LockFreeQueue&) = delete;
+    LockFreeQueue& operator=(const LockFreeQueue&) = delete;
+
     static constexpr size_t CAPACITY = Capacity;
 
     /** Constructor - initializes empty queue. */
@@ -86,9 +89,6 @@ template <typename T, size_t Capacity = 16> class LockFreeQueue {
     T buffer_[Capacity];
     std::atomic<size_t> head_;
     std::atomic<size_t> tail_;
-
-    LockFreeQueue(const LockFreeQueue&) = delete;
-    LockFreeQueue& operator=(const LockFreeQueue&) = delete;
 };
 
 }  // namespace JKDigital
